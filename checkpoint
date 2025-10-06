@@ -1,0 +1,30 @@
+import pandas as pd
+
+# Create the DataFrame
+data = {
+    'Name': ['John', 'Mary', 'Bob', 'Sarah', 'Tom', 'Lisa'],
+    'Department': ['IT', 'Marketing', 'Sales', 'IT', 'Finance', 'Marketing'],
+    'Age': [30, 40, 25, 35, 45, 28],
+    'Gender': ['Male', 'Female', 'Male', 'Female', 'Male', 'Female'],
+    'Salary': [50000, 60000, 45000, 55000, 70000, 55000],
+    'Experience': [3, 7, 2, 5, 10, 4]
+}
+
+employee_df = pd.DataFrame(data)
+
+
+first_three_rows = employee_df.iloc[:3]
+print("1️ First 3 rows using iloc:")
+print(first_three_rows, "\n")
+
+marketing_employees = employee_df.loc[employee_df['Department'] == 'Marketing']
+print("2️ Employees in Marketing department:")
+print(marketing_employees, "\n")
+
+age_gender_first4 = employee_df.iloc[:4, [2, 3]]
+print("3️ Age and Gender of first 4 employees:")
+print(age_gender_first4, "\n")
+
+male_salary_experience = employee_df.loc[employee_df['Gender'] == 'Male', ['Salary', 'Experience']]
+print("4️ Salary and Experience for Male employees:")
+print(male_salary_experience)
